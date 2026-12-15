@@ -34,12 +34,12 @@ const portfolioData = {
     {
       category: "Languages",
       icon: "code",
-      items: ["JavaScript (ES6+)", "TypeScript", "PHP", "Java", "C#", "Python", "HTML5", "CSS3", "SQL"]
+      items: ["JavaScript (ES6+)", "TypeScript", "Kotlin", "PHP", "Java", "C#", "Python", "HTML5", "CSS3", "SQL"]
     },
     {
       category: "Frontend & Mobile",
       icon: "layout",
-      items: ["React", "React Native", "Expo Go", "TypeScript", "Vanilla JS & DOM APIs", "Laravel Blade", "Responsive Web Design", "CSS Grid & Flexbox"]
+      items: ["React", "React Native", "Expo Go", "Jetpack Compose", "TypeScript", "Vanilla JS & DOM APIs", "Laravel Blade", "Responsive Web Design", "CSS Grid & Flexbox"]
     },
     {
       category: "Backend, AI & APIs",
@@ -49,7 +49,7 @@ const portfolioData = {
     {
       category: "Database & Cloud",
       icon: "database",
-      items: ["MySQL", "Firebase", "Eloquent ORM", "Relational Schema Design"]
+      items: ["MySQL", "PostgreSQL", "Supabase", "Firebase", "Eloquent ORM", "Relational Schema Design"]
     },
     {
       category: "Interactive, AR & Tools",
@@ -64,6 +64,31 @@ const portfolioData = {
   ],
 
   projects: [
+    {
+      id: "dnd-companion",
+      title: "D&D Campaign Companion",
+      subtitle: "Real-Time Dungeons & Dragons Companion App for Android",
+      description: "A native Android companion app for in-person D&D 5e (2024) sessions that lets Dungeon Masters and Players manage campaigns, reusable characters, combat, HP, initiative, and status effects with live synchronization between devices.",
+      role: "Android Developer Contributor",
+      category: "mobile",
+      categories: ["mobile"],
+      categoryLabel: "Kotlin Android App",
+      stack: ["Kotlin", "Jetpack Compose", "Three.js", "Material 3", "MVVM", "Supabase", "PostgreSQL"],
+      highlights: [
+        "Built with Kotlin and Jetpack Compose using MVVM, Repository Pattern, and ViewModel + StateFlow, with adaptive phone and tablet layouts.",
+        "Uses Supabase Auth, PostgreSQL with Row Level Security, and Realtime to sync HP, conditions, and initiative between the DM and Players.",
+        "Includes a DM combat console, monster management based on the SRD 5.2.1 dataset, and per-campaign character state kept separate from reusable characters."
+      ],
+      demoUrl: "https://drive.google.com/file/d/1lzY2inD610QCxicPYLy4cL8tnPs-xjlJ/view?usp=sharing",
+      githubUrl: "https://github.com/Arthursakaa/DnD-Companion",
+      image: "assets/images/project-dnd-companion.jpg",
+      gallery: [
+        "assets/images/project-dnd-companion.jpg",
+        "assets/images/project-dnd-companion-flow.jpg",
+        "assets/images/project-dnd-companion-overview.jpg"
+      ],
+      featured: true
+    },
     {
       id: "debouquets",
       title: "Debouquets",

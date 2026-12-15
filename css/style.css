@@ -1870,6 +1870,122 @@ ul, ol {
   fill: #27c93f;
 }
 
+/* Modal Project Multi-Image Gallery */
+.modal-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.modal-gallery-stage {
+  position: relative;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #0a0a0e;
+  border: 1px solid var(--border-subtle);
+}
+
+.modal-gallery-main-img {
+  width: 100%;
+  max-height: 440px;
+  object-fit: contain;
+  background: #0a0a0e;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  display: block;
+}
+
+.modal-gallery-stage .modal-gallery-main-img {
+  border: none;
+  border-radius: 0;
+}
+
+.modal-gallery-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-full);
+  background: rgba(10, 10, 14, 0.78);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--border-strong);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+  z-index: 2;
+}
+
+.modal-gallery-nav:hover {
+  background: var(--color-red-primary);
+  border-color: var(--color-red-bright);
+}
+
+.modal-gallery-prev {
+  left: 10px;
+}
+
+.modal-gallery-next {
+  right: 10px;
+}
+
+.modal-gallery-nav svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.modal-gallery-counter {
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(10, 10, 14, 0.82);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-full);
+}
+
+.modal-gallery-thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 0.6rem;
+}
+
+.modal-gallery-thumb {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 2px solid var(--border-subtle);
+  background: #0a0a0e;
+  aspect-ratio: 16 / 9;
+  opacity: 0.65;
+  transition: all var(--transition-fast);
+  padding: 0;
+}
+
+.modal-gallery-thumb:hover {
+  opacity: 0.95;
+  border-color: var(--border-strong);
+}
+
+.modal-gallery-thumb.active {
+  opacity: 1;
+  border-color: var(--color-red-bright);
+  box-shadow: 0 0 0 2px rgba(255, 0, 0, 0.25);
+}
+
+.modal-gallery-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 /* --- Accessibility: Respect Reduced Motion --- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

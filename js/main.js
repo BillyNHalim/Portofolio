@@ -195,15 +195,27 @@ function renderProjectsData(category = 'all') {
            ${proj.highlights.map(h => `<li><span>${escapeHTML(h)}</span></li>`).join('')}
          </ul>`
       : '';
-    const demoMeta = getDemoBtnMeta(proj.demoUrl);
+    const hasDemo = Boolean(proj.demoUrl && proj.demoUrl.trim());
+    const demoMeta = hasDemo ? getDemoBtnMeta(proj.demoUrl) : null;
     const repoMeta = getRepoBtnMeta(proj.githubUrl);
+    const demoBtnHtml = hasDemo
+      ? `<a href="${escapeHTML(proj.demoUrl)}" target="_blank" rel="noopener noreferrer" class="btn-card-primary" aria-label="${demoMeta.label} for ${escapeHTML(proj.title)}">
+              ${demoMeta.icon}
+              <span>${demoMeta.label}</span>
+            </a>`
+      : '';
+    const repoBtnClass = hasDemo ? 'btn-card-secondary' : 'btn-card-primary';
+    const hasGallery = Array.isArray(proj.gallery) && proj.gallery.length > 1;
+    const previewHintText = hasGallery
+      ? `🔍 Click for Details (${proj.gallery.length} Photos)`
+      : '🔍 Click for Details';
 
     return `
       <article class="project-card reveal-on-scroll" data-category="${escapeHTML(proj.category)}">
         <div class="project-image-wrap" data-project-id="${escapeHTML(proj.id)}" role="button" tabindex="0" aria-label="View details for ${escapeHTML(proj.title)}">
           <img src="${escapeHTML(proj.image)}" alt="Preview thumbnail of ${escapeHTML(proj.title)}" loading="lazy" width="600" height="360" />
           <span class="project-badge">${escapeHTML(proj.categoryLabel)}</span>
-          <span class="project-preview-hint">🔍 Click for Details</span>
+          <span class="project-preview-hint">${previewHintText}</span>
         </div>
         <div class="project-body">
           <h3 class="project-title">${escapeHTML(proj.title)}</h3>
@@ -215,11 +227,8 @@ function renderProjectsData(category = 'all') {
             ${stackPills}
           </div>
           <div class="project-actions">
-            <a href="${escapeHTML(proj.demoUrl)}" target="_blank" rel="noopener noreferrer" class="btn-card-primary" aria-label="${demoMeta.label} for ${escapeHTML(proj.title)}">
-              ${demoMeta.icon}
-              <span>${demoMeta.label}</span>
-            </a>
-            <a href="${escapeHTML(proj.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn-card-secondary" aria-label="${repoMeta.label} for ${escapeHTML(proj.title)}">
+            ${demoBtnHtml}
+            <a href="${escapeHTML(proj.githubUrl)}" target="_blank" rel="noopener noreferrer" class="${repoBtnClass}" aria-label="${repoMeta.label} for ${escapeHTML(proj.title)}">
               ${repoMeta.icon}
               <span>${repoMeta.label}</span>
             </a>
@@ -530,8 +539,16 @@ function openProjectModal(proj) {
   title.textContent = proj.title;
   extBtn.style.display = 'none';
 
-  const demoMeta = getDemoBtnMeta(proj.demoUrl);
+  const hasDemo = Boolean(proj.demoUrl && proj.demoUrl.trim());
+  const demoMeta = hasDemo ? getDemoBtnMeta(proj.demoUrl) : null;
   const repoMeta = getRepoBtnMeta(proj.githubUrl);
+  const demoBtnHtml = hasDemo
+    ? `<a href="${escapeHTML(proj.demoUrl)}" target="_blank" rel="noopener noreferrer" class="btn-card-primary">
+            ${demoMeta.icon}
+            <span>${demoMeta.label}</span>
+          </a>`
+    : '';
+  const repoBtnClass = hasDemo ? 'btn-card-secondary' : 'btn-card-primary';
   const stackPills = proj.stack.map(tech => `<span class="stack-tag">${escapeHTML(tech)}</span>`).join('');
   const highlightsList = Array.isArray(proj.highlights) && proj.highlights.length > 0
     ? `<ul class="project-highlights" style="margin-top: 1rem;">
@@ -539,9 +556,35 @@ function openProjectModal(proj) {
        </ul>`
     : '';
 
+  const images = Array.isArray(proj.gallery) && proj.gallery.length > 0
+    ? proj.gallery
+    : [proj.image];
+  const hasGallery = images.length > 1;
+  const mediaHtml = hasGallery
+    ? `<div class="modal-gallery" data-active-index="0">
+         <div class="modal-gallery-stage">
+           <img src="${escapeHTML(images[0])}" alt="${escapeHTML(proj.title)} preview 1" class="modal-gallery-main-img" id="modal-gallery-main-img" />
+           <button type="button" class="modal-gallery-nav modal-gallery-prev" id="modal-gallery-prev" aria-label="Previous image">
+             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+           </button>
+           <button type="button" class="modal-gallery-nav modal-gallery-next" id="modal-gallery-next" aria-label="Next image">
+             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+           </button>
+           <span class="modal-gallery-counter" id="modal-gallery-counter">1 / ${images.length}</span>
+         </div>
+         <div class="modal-gallery-thumbs" id="modal-gallery-thumbs">
+           ${images.map((src, idx) => `
+             <button type="button" class="modal-gallery-thumb ${idx === 0 ? 'active' : ''}" data-slide-index="${idx}" aria-label="View image ${idx + 1} of ${images.length}">
+               <img src="${escapeHTML(src)}" alt="${escapeHTML(proj.title)} thumbnail ${idx + 1}" />
+             </button>
+           `).join('')}
+         </div>
+       </div>`
+    : `<img src="${escapeHTML(images[0])}" alt="${escapeHTML(proj.title)}" class="modal-gallery-main-img" />`;
+
   body.innerHTML = `
     <div style="display: flex; flex-direction: column; gap: 1.1rem;">
-      <img src="${escapeHTML(proj.image)}" alt="${escapeHTML(proj.title)}" style="width: 100%; max-height: 440px; object-fit: contain; background: #0a0a0e; border-radius: 10px; border: 1px solid var(--border-subtle);" />
+      ${mediaHtml}
       <div>
         ${proj.subtitle ? `<div class="project-subtitle" style="font-size: 0.95rem;">${escapeHTML(proj.subtitle)}</div>` : ''}
         <div class="project-role" style="margin-top: 0.25rem;">${escapeHTML(proj.role)}</div>
@@ -551,11 +594,8 @@ function openProjectModal(proj) {
           ${stackPills}
         </div>
         <div class="project-actions">
-          <a href="${escapeHTML(proj.demoUrl)}" target="_blank" rel="noopener noreferrer" class="btn-card-primary">
-            ${demoMeta.icon}
-            <span>${demoMeta.label}</span>
-          </a>
-          <a href="${escapeHTML(proj.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn-card-secondary">
+          ${demoBtnHtml}
+          <a href="${escapeHTML(proj.githubUrl)}" target="_blank" rel="noopener noreferrer" class="${repoBtnClass}">
             ${repoMeta.icon}
             <span>${repoMeta.label}</span>
           </a>
@@ -563,6 +603,38 @@ function openProjectModal(proj) {
       </div>
     </div>
   `;
+
+  if (hasGallery) {
+    let activeIdx = 0;
+    const mainImg = document.getElementById('modal-gallery-main-img');
+    const counterEl = document.getElementById('modal-gallery-counter');
+    const thumbBtns = body.querySelectorAll('.modal-gallery-thumb');
+    const prevBtn = document.getElementById('modal-gallery-prev');
+    const nextBtn = document.getElementById('modal-gallery-next');
+
+    const updateSlide = (nextIdx) => {
+      activeIdx = (nextIdx + images.length) % images.length;
+      if (mainImg) {
+        mainImg.src = images[activeIdx];
+        mainImg.alt = `${proj.title} preview ${activeIdx + 1}`;
+      }
+      if (counterEl) {
+        counterEl.textContent = `${activeIdx + 1} / ${images.length}`;
+      }
+      thumbBtns.forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === activeIdx);
+      });
+    };
+
+    if (prevBtn) prevBtn.addEventListener('click', () => updateSlide(activeIdx - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => updateSlide(activeIdx + 1));
+    thumbBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-slide-index'), 10);
+        if (!Number.isNaN(idx)) updateSlide(idx);
+      });
+    });
+  }
 
   modal.classList.add('active');
   modal.setAttribute('aria-hidden', 'false');
